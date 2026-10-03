@@ -46,7 +46,8 @@ jobs:
       - uses: ./
         with:
           targets: claude
-      - run: skillshare install runkids/my-skills --track
+      # Pinned to a fixture branch so new skills on main can't trip the install audit
+      - run: skillshare install runkids/my-skills --track --branch ci-fixture
       - run: skillshare sync
       - run: skillshare list --json | jq -e 'length > 0'
 
