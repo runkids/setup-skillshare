@@ -4,6 +4,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Weekly run against the latest skillshare release to catch CLI changes
+  schedule:
+    - cron: "0 3 * * 1"
 
 jobs:
   # Test 1: Basic install + init (no source)
